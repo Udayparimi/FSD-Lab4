@@ -1,202 +1,83 @@
-# Hotel Payment Tracker - Lab 4
+# Hotel Payment Tracker
 
-## Overview
-
-Hotel Payment Tracker is a Hotel Staff Management Dashboard developed as part of the Web Application Development Lab. This lab extends the previous project by introducing comprehensive Payment Management with full CRUD operations, Dynamic Reports and Analytics dashboards powered by Local Storage data, and automatic updates when payment records change.
-
----
+A simple hotel payment tracking application with a backend API and MongoDB database.
 
 ## Features
 
-- Home Dashboard
-- Customer Registration
-- Payment Management with CRUD Operations
-  - Create new payments
-  - Read and display payments
-  - Update existing payments
-  - Delete payments
-- Payment Search and Filter
-- Dynamic Revenue Reports
-- Dynamic Analytics Dashboard
-- Monthly Revenue Tracking by Payment Date
-- About Page
-- Responsive Navigation Bar
-- Form Validation
-- Auto-generated Customer ID
-- Auto-generated Temporary PIN
-- Show/Hide PIN
-- Local Storage API
-- Responsive Design
-- Real-time Dashboard Updates
+- Manage hotel payments
+- Register guests / hotel entries
+- REST API backend
+- MongoDB integration
+- CORS enabled for frontend access
 
----
+## Tech Stack
 
-## Registration Module
-
-The Registration page allows hotel staff to register new customers.
-
-### Form Controls Used
-
-- Textbox
-- Email Input
-- Password (Temporary PIN)
-- Date Picker
-- File Upload
-- Radio Buttons
-- Dropdown Menu
-- Textarea
-- Button
-
-### Functionalities
-
-- Customer Registration
-- Field Validation
-- Auto-generated Customer ID
-- Auto-generated Temporary PIN
-- Temporary PIN Visibility Toggle
-- Store Customer Data using Local Storage
-- Display Registered Customers
-
----
-
-## Payment Management Module
-
-The Payment Management module allows staff to manage payment records with complete CRUD functionality.
-
-### Form Controls Used
-
-- Textbox (Customer Name)
-- Number Input (Room, Amount)
-- Date Picker (Payment Date)
-- Dropdown Menu (Status)
-- Button
-
-### Functionalities
-
-- Create Payments (Add new payment records)
-- Read Payments (Display all payments with search and filter)
-- Update Payments (Edit existing payment records)
-- Delete Payments (Remove payment records)
-- Search by Customer Name
-- Filter by Payment Status (All, Paid, Pending)
-- Dynamic Summary Cards (Total Revenue, Paid Count, Pending Count)
-- Store Payment Data using Local Storage
-- Real-time Updates
-
----
-
-## Reports Module
-
-The Reports page displays comprehensive payment statistics and monthly revenue breakdown.
-
-### Features
-
-- Total Revenue from all payments
-- Paid Payment Count
-- Pending Payment Count
-- Unique Customers Count
-- Monthly Revenue Table (grouped by actual payment date)
-- Payment Status Progress Bars
-- All data generated dynamically from Local Storage
-
----
-
-## Analytics Module
-
-The Analytics Dashboard provides visual insights into payment operations.
-
-### Features
-
-- Paid Payments Count
-- Pending Payments Count
-- Total Revenue
-- Unique Customers Count
-- Monthly Revenue Chart (bar chart based on payment dates)
-- Recent Payment Activity
-- All data auto-updates when payment records change
-
----
-
-## Registration Module
-
-The Registration page allows hotel staff to register new customers.
-
-### Form Controls Used
-
-- Textbox
-- Email Input
-- Password (Temporary PIN)
-- Date Picker
-- File Upload
-- Radio Buttons
-- Dropdown Menu
-- Textarea
-- Button
-
-### Functionalities
-
-- Customer Registration
-- Field Validation
-- Auto-generated Customer ID
-- Auto-generated Temporary PIN
-- Temporary PIN Visibility Toggle
-- Store Customer Data using Local Storage
-- Display Registered Customers
-
----
-
-## Technologies Used
-
-- HTML5
-- CSS3
-- Tailwind CSS (CDN)
-- JavaScript (ES6)
-- Font Awesome
-- Google Fonts
-
----
-
-## HTML5 APIs Used
-
-- Local Storage API
-
----
+- Node.js
+- Express.js
+- MongoDB
+- Mongoose
+- dotenv
 
 ## Project Structure
 
 ```text
-Hotel-Payment-Tracker-Lab4/
-
-├── css/
-│   └── style.css
-│
-├── image/
-│   └── hotel.jpg
-│
-├── js/
-│   ├── payments.js
-│   ├── registration.js
-│   └── helper.js
-│
-├── index.html
-├── registration.html
-├── payments.html
-├── reports.html
-├── analytics.html
-├── about.html
-└── README.md
+Hotel-Payment-Tracker-Fixed/
+├── backend/
+│   ├── config/
+│   ├── controllers/
+│   ├── middleware/
+│   ├── models/
+│   ├── routes/
+│   ├── server.js
+│   └── ...
+├── frontend/
+│   └── ...
+├── .gitignore
+├── README.md
+└── package.json
 ```
 
----
+## Setup
 
-## Academic Information
+1. Clone the repository
+2. Open the project folder
+3. Install dependencies:
 
-**Course:** Web Application Development Lab
+```bash
+npm install
+```
 
-**Lab:** Lab 4 – Payment Management with CRUD and Dynamic Reports
+4. Create a `.env` file in the project root or backend folder with:
 
----
+```env
+PORT=5000
+MONGO_URI=mongodb://127.0.0.1:27017/hotel_payment_tracker
+```
 
-## Author
+5. Start the server:
 
-**Barun Mazumder**
+```bash
+node backend/server.js
+```
+
+## API Endpoints
+
+### Payments
+- `GET /api/payments`
+- `POST /api/payments`
+- `GET /api/payments/:id`
+- `PUT /api/payments/:id`
+- `DELETE /api/payments/:id`
+
+### Registrations
+- `GET /api/registrations`
+- `POST /api/registrations`
+- `GET /api/registrations/:id`
+- `PUT /api/registrations/:id`
+- `DELETE /api/registrations/:id`
+
+## Notes
+
+- The app connects to MongoDB automatically on startup.
+- If MongoDB is not running, the server will log a connection error.
+
