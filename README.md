@@ -1,104 +1,42 @@
-# Hotel Payment Tracker
+# HotelPay · Express and MongoDB
 
-A simple hotel payment tracking application with a backend API and MongoDB database.
+**How does a browser ledger stay consistent after a page reload?** The full-stack Lab 4 exercise connects the reception desk’s guest register, payments and reports to a persistent database. It keeps the interface in plain HTML, CSS and JavaScript.
 
-## Features
+<a href="docs/review/desktop.webp"><img width="75%" src="docs/review/desktop.webp" alt="Guest ledger with paid and pending sample transactions"></a> <a href="docs/review/mobile.webp"><img width="22%" src="docs/review/mobile.webp" alt="Guest ledger with paid and pending sample transactions on a phone"></a>
 
-- Manage hotel payments
-- Register guests / hotel entries
-- REST API backend
-- MongoDB integration
-- CORS enabled for frontend access
+*Fictional payment records in a local browser demo · [Desktop](docs/review/desktop.webp) · [Mobile](docs/review/mobile.webp)*
 
-## Tech Stack
+## How it works
 
-- Node.js
-- Express.js
-- MongoDB
-- Mongoose
-- dotenv
+Express serves the pages and the `/api/payments` and `/api/registrations` routes. Mongoose persists both collections. The client computes the current selection and downloads totals.
 
-## Project Structure
+**Collected revenue** includes Paid rows only. **Pending** is the outstanding balance. **Billed** is the sum of the two. This project records payments and does not process money.
 
-```text
-Hotel-Payment-Tracker-Fixed/
-├── backend/
-│   ├── config/
-│   ├── controllers/
-│   ├── middleware/
-│   ├── models/
-│   ├── routes/
-│   ├── server.js
-│   └── ...
-├── frontend/
-│   └── ...
-├── .gitignore
-├── README.md
-└── package.json
+## Run locally
+
+Use Node.js 24, npm and a local MongoDB 8 instance on loopback. Start with a **fresh, dedicated database**. The commands use a POSIX shell from the repository root. On PowerShell, set the same variables in the API process environment. The example URI contains no credentials.
+
+```sh
+cd backend
+npm ci
+export MONGO_URI=mongodb://127.0.0.1:27017/review_fsd_lab4
+npm start
 ```
 
-## Setup
+Open `http://127.0.0.1:5000/payments.html`. Express serves the existing HTML and JavaScript directly. A separate frontend dev server is unnecessary.
 
-1. Clone the repository
-2. Open the project folder
-3. Install dependencies:
+## Try it and verify
 
-```bash
-npm install
-```
+1. Open Payments. Record ₹600 as Paid and ₹350 as Pending for two fictional guests.
+2. Check ₹950 billed and ₹600 collected. Select Pending. The matching balance should be ₹350 and collected revenue should be zero.
+3. Clear filters. Search for a missing guest to check the empty state, then restore the full ledger.
 
-4. Create a `.env` file in the project root or backend folder with:
+## Access and recovery
 
-```env
-PORT=5000
-MONGO_URI=mongodb://127.0.0.1:27017/hotel_payment_tracker
-```
+Use synthetic data on loopback. Development access is unauthenticated. The private HTTPS configuration supports a single trusted operator. Keep the database private. Follow the [operations guide](OPERATIONS.md) for HTTPS, secret separation, encrypted archives, restore drills and an optional backup timer. Run `python ops/test_backup.py` after installing the recovery dependencies. No live service or backup schedule is enabled by this repository.
 
-5. Start the server:
+**Next step** · Add integration tests for concurrent edits to the same charge.
 
-```bash
-node backend/server.js
-```
+### Media and license
 
-## API Endpoints
-
-### Payments
-- `GET /api/payments`
-- `POST /api/payments`
-- `GET /api/payments/:id`
-- `PUT /api/payments/:id`
-- `DELETE /api/payments/:id`
-
-### Registrations
-- `GET /api/registrations`
-- `POST /api/registrations`
-- `GET /api/registrations/:id`
-- `PUT /api/registrations/:id`
-- `DELETE /api/registrations/:id`
-
-## Notes
-
-- The app connects to MongoDB automatically on startup.
-- If MongoDB is not running, the server will log a connection error.
-
-## Local development boundary
-
-This is a single-user demo. Use synthetic data. The API binds to 127.0.0.1, limits request sizes, rejects unrecognized origins and disables response caching. Start the backend and open http://127.0.0.1:5000/ for the bundled UI. Do not serve the repository root as a static site.
-
-Do not expose this API through a public tunnel. An origin check does not authenticate users. Keep credentials in an untracked environment file.
-
-## Payment totals
-
-Use the search box on the payments page to narrow the table. **Download totals** writes counts and amounts by payment status to a CSV, excluding booking details and guest names. Use sample data only.
-
-## Private operator mode
-
-This project is for one trusted operator. Local development is loopback-only and uses demo data. Never expose development servers to the network.
-
-For a private installation use Node 24 and set NODE_ENV=production, SITE_ORIGIN (exact HTTPS origin without a trailing slash), MONGO_URI (dedicated storage) and OPERATOR_KEY (at least 32 random URL-safe characters) at runtime on the backend. Keep secrets out of client builds, source control, logs and screenshots.
-
-Require authentication at an HTTPS reverse proxy on the same host for every page and API. Replace any incoming X-Operator-Key with the server-side key after authenticating, send Host 127.0.0.1 to Express and preserve Origin. Disable caching and keep the backend on loopback. Forward the whole site to Express. Verify denied and authorized access before loading records. This is a record tracker, not a payment processor.
-
-## Offline styling
-
-The bundled utilities.css contains Tailwind CSS 3.4.19 (MIT license in the file) and original SVG line icons. No third-party script or web font is required. When adding utility classes, rebuild the Tailwind section with the Tailwind CLI using the content glob `./*.html,./js/*.js,./summary.js` and preserve the license and icon rules.
+The screenshots show this project running locally. The bundled utilities include Tailwind CSS 3.4.19 under MIT with its notice in the CSS and original line icons. Dependencies retain their own licenses. No standalone project license is included. Ask the author before redistribution.
